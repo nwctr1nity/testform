@@ -2,13 +2,14 @@
 import { ref, watch, computed } from "vue";
 import { useAccountsStore } from "../stores/accounts";
 import type { Account } from "../types/account";
+import type { AccountType } from "../types/account";
 
 const props = defineProps<{ account: Account }>();
 const store = useAccountsStore();
 
 const id = ref(props.account.id ?? String(Date.now()));
 const labelsText = ref(props.account.labels ?? "");
-const typeRef = ref<string>(props.account.type ?? "");
+const typeRef = ref<AccountType | "">(props.account.type ?? "");
 const loginRef = ref<string>(props.account.login ?? "");
 const passwordRef = ref<string>(props.account.password ?? "");
 
